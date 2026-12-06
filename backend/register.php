@@ -66,10 +66,11 @@ if(empty($full_name)  || empty($email)  ||
 		$sql = "INSERT INTO `participants` 
 		(`p_id`,`event_id`, `fullname`, `email`, 
 		 `mobile`,  `college`, `branch`) 
-		VALUES (NULL,'$event_id', '$full_name',  '$email', 
-		 '$mobile', '$college', '$branch')";
-		
-		if(mysqli_query($con,$sql)){
+		VALUES (NULL, ?, ?, ?, ?, ?, ?)";
+		$event_id = (int)$event_id;
+		$stmt = mysqli_prepare($con,$sql);
+		mysqli_stmt_bind_param($stmt, "isssss", $event_id, $full_name, $email, $mobile, $college, $branch);
+		if(mysqli_stmt_execute($stmt)){
 			echo "register_success";
 			echo "<script> location.href='index.php'; </script>";
             exit;
